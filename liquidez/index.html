@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es" data-tablero="liquidez" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquidez EE. UU.</title>
+  <link rel="stylesheet" href="../assets/theme.css">
+  <style>
+    .lq { display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+    .lq h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+    .lq h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-md); }
+    .lq h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); }
+    .lq p { margin: 0; }
+    .lq-meta { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; max-width: 75ch; }
+    .lq-ctrl { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md) var(--cds-gap-xl); margin-top: var(--cds-gap-md); }
+    .lq-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: 999px; overflow: hidden; }
+    .lq-seg button { font: inherit; font-size: var(--cds-font-size-caption); background: none; color: var(--color-fg-muted); border: 0; padding: 0 14px; min-height: 44px; cursor: pointer; }
+    .lq-seg button[aria-pressed="true"] { background: var(--color-fg); color: var(--color-bg); }
+    .lq-lbl { display: block; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: 4px; }
+    .lq-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+    .lq-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+    .lq-kname { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+    .lq-kval { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.5rem; margin: 4px 0; }
+    .lq-kdelta { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-caption); }
+    .lq-up { color: var(--color-ok); } .lq-down { color: var(--color-bad); } .lq-flat { color: var(--color-fg-muted); }
+    .lq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+    .lq-chart { position: relative; width: 100%; }
+    .lq-svg text { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+    .lq-svg .lq-axis path, .lq-svg .lq-axis line { stroke: var(--cds-chart-axis); }
+    .lq-svg .lq-gridl line { stroke: var(--cds-chart-grid); }
+    .lq-svg .lq-gridl path { display: none; }
+    .lq-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 4px 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .lq-legend { display: flex; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: 6px; }
+    .lq-legend i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+    .lq-tablewrap { overflow-x: auto; }
+    .lq table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); }
+    .lq th { text-align: right; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+    .lq td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .lq th:first-child, .lq td:first-child { text-align: left; }
+    .lq-dl { color: var(--color-accent); }
+    .lq-vacio { padding: var(--cds-pad-lg); border: 1px dashed var(--color-border-line); border-radius: var(--cds-radius); color: var(--color-fg-muted); }
+    .lq details { font-size: var(--cds-font-size-body); }
+    .lq summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+    .lq ul { color: var(--color-fg-muted); line-height: 1.5; }
+  </style>
+</head>
+<body>
+<main class="tb-shell">
+  <div class="lq">
+    <header id="cabecera">
+      <h1>Liquidez – Mercado EE. UU.</h1>
+      <p class="lq-meta" id="lq-fechas">Cargando…</p>
+      <div class="lq-ctrl">
+        <div><span class="lq-lbl">Comparar con</span>
+          <div class="lq-seg" id="lq-lag" role="group" aria-label="Comparar con">
+            <button data-v="1" aria-pressed="true">Día anterior</button><button data-v="5" aria-pressed="false">1 semana</button><button data-v="21" aria-pressed="false">1 mes</button>
+          </div>
+        </div>
+        <div><span class="lq-lbl">Periodo de los gráficos</span>
+          <div class="lq-seg" id="lq-rango" role="group" aria-label="Periodo">
+            <button data-v="1" aria-pressed="false">1 año</button><button data-v="3" aria-pressed="true">3 años</button><button data-v="0" aria-pressed="false">Desde 2018</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="metricas" aria-label="Métricas"><div class="lq-kpis" id="lq-kpis"></div></section>
+
+    <section id="liquidez-spy">
+      <h2>Liquidez neta frente al SPY</h2>
+      <div class="lq-card">
+        <div class="lq-legend"><span><i style="background:var(--color-accent)"></i>Liquidez neta (mm $, eje izq.)</span><span><i style="background:#d08a2e"></i>SPY (eje der.)</span></div>
+        <div class="lq-chart" id="ch-net"></div>
+      </div>
+    </section>
+
+    <section id="diaria">
+      <h2>Variación diaria</h2>
+      <div class="lq-grid">
+        <div class="lq-card"><h3>Cambio diario de liquidez neta (mm $)</h3><div class="lq-chart" id="ch-dnet"></div></div>
+        <div class="lq-card"><h3>Cambio diario del volumen SPY (mm $)</h3><div class="lq-chart" id="ch-dvol"></div></div>
+      </div>
+    </section>
+
+    <section id="niveles">
+      <h2>Niveles</h2>
+      <div class="lq-grid">
+        <div class="lq-card"><h3>Volumen en dólares del SPY (media 20 días, mm $)</h3><div class="lq-chart" id="ch-vol20"></div></div>
+        <div class="lq-card"><h3>Amplitud RSP/SPY</h3><div class="lq-chart" id="ch-breadth"></div></div>
+        <div class="lq-card"><h3>M2 (mm $)</h3><div class="lq-chart" id="ch-m2"></div></div>
+        <div class="lq-card"><h3>Fed Funds (%)</h3><div class="lq-chart" id="ch-ff"></div></div>
+      </div>
+    </section>
+
+    <section id="tabla">
+      <h2>Últimos 30 días</h2>
+      <div class="lq-card lq-tablewrap"><table id="lq-tabla"></table></div>
+      <p class="lq-meta" style="margin-top:8px"><a class="lq-dl" href="../data/liquidez/liquidez_usa.csv" download>Descargar CSV completo</a></p>
+    </section>
+
+    <details id="notas">
+      <summary>Qué mide cada indicador</summary>
+      <ul>
+        <li><b>Liquidez neta</b>: balance de la Fed (WALCL) menos cuenta del Tesoro (WTREGEN) menos repo inverso (RRPONTSYD). Si sube, hay más liquidez en el sistema.</li>
+        <li><b>M2</b>: masa monetaria. Si crece, hay más dinero en circulación.</li>
+        <li><b>Tipo de fondos federales</b>: con tipos más bajos, la política monetaria es más expansiva.</li>
+        <li><b>Volumen en dólares del SPY (media de 20 días)</b>: aproxima cuánto dinero se negocia. Los flujos a fondos y ETF no tienen fuente gratuita fiable.</li>
+        <li><b>Amplitud RSP/SPY</b>: si sube, la subida está repartida entre muchas acciones.</li>
+        <li>El repo inverso es diario, pero el balance de la Fed y la cuenta del Tesoro son semanales, y la M2 y el tipo de la Fed, mensuales. Se arrastran del último dato publicado, así que su cambio diario suele ser cero.</li>
+      </ul>
+    </details>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="../assets/shell.js"></script>
+<script>
+(function () {
+  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ' $'] });
+  const f = { n0: L.format(',.0f'), n1: L.format(',.1f'), n2: L.format(',.2f'), n3: L.format(',.3f') };
+  const fecha = d3.utcFormat('%d/%m/%Y');
+  const NARANJA = '#d08a2e';
+  const state = { lag: 1, rango: 3, rows: null };
+
+  const KPIS = [
+    { k: 'net_liquidity', nombre: 'Liquidez neta (mm $)', fmt: f.n0 },
+    { k: 'm2', nombre: 'M2 (mm $)', fmt: f.n0 },
+    { k: 'fed_funds', nombre: 'Fed Funds (%)', fmt: f.n2 },
+    { k: 'spy_dollar_volume', nombre: 'Volumen SPY (mm $)', fmt: f.n1, escala: 1e-9 },
+    { k: 'breadth_rsp_spy', nombre: 'Amplitud RSP/SPY', fmt: f.n3 }
+  ];
+
+  function seg(id, key) {
+    const el = document.getElementById(id);
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      state[key] = +b.dataset.v;
+      el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      render();
+    });
+  }
+  seg('lq-lag', 'lag');
+  seg('lq-rango', 'rango');
+
+  function delta(el, d, fmt) {
+    const s = d > 0 ? '▲ +' : d < 0 ? '▼ −' : '■ ';
+    el.textContent = s + fmt(Math.abs(d));
+    el.className = 'lq-kdelta ' + (d > 0 ? 'lq-up' : d < 0 ? 'lq-down' : 'lq-flat');
+  }
+
+  function tooltip(box) {
+    let t = box.querySelector('.lq-tip');
+    if (!t) { t = document.createElement('div'); t.className = 'lq-tip'; t.hidden = true; box.appendChild(t); }
+    return {
+      show(x, y, txt) {
+        t.textContent = txt; t.hidden = false;
+        const w = box.clientWidth, tw = t.offsetWidth;
+        t.style.left = Math.max(0, x + 12 + tw > w ? x - tw - 12 : x + 12) + 'px';
+        t.style.top = (y + 10) + 'px';
+      },
+      hide() { t.hidden = true; }
+    };
+  }
+
+  // Gráfico de líneas genérico (1 o 2 series, con eje derecho opcional)
+  function lineas(id, rows, series, opt = {}) {
+    const box = document.getElementById(id);
+    const W = Math.max(260, box.clientWidth || 0), H = opt.h || 200;
+    const m = { t: 8, r: series.length > 1 ? 52 : 12, b: 22, l: 56 };
+    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.date)).range([m.l, W - m.r]);
+    const ys = series.map((s) => d3.scaleLinear().domain(d3.extent(rows, (r) => r[s.k])).nice().range([H - m.b, m.t]));
+    const svg = d3.create('svg').attr('class', 'lq-svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', opt.aria || series.map((s) => s.nombre).join(' y '));
+    svg.append('g').attr('class', 'lq-gridl').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(ys[0]).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'lq-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 420 ? 3 : 6).tickSizeOuter(0));
+    svg.append('g').attr('class', 'lq-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(ys[0]).ticks(4).tickFormat(series[0].axis || series[0].fmt));
+    if (series.length > 1) svg.append('g').attr('class', 'lq-axis').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(ys[1]).ticks(4).tickFormat(series[1].axis || series[1].fmt));
+    series.forEach((s, i) => {
+      svg.append('path').datum(rows).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 1.6)
+        .attr('d', d3.line().x((r) => x(r.date)).y((r) => ys[i](r[s.k])));
+    });
+    const guia = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).attr('stroke', 'var(--cds-chart-axis)').attr('visibility', 'hidden');
+    const dots = series.map((s) => svg.append('circle').attr('r', 3.5).attr('fill', s.color).attr('visibility', 'hidden'));
+    box.replaceChildren(svg.node());
+    const tip = tooltip(box);
+    const bis = d3.bisector((r) => r.date).center;
+    svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (e) => {
+        const [px] = d3.pointer(e);
+        const r = rows[bis(rows, x.invert(px))];
+        guia.attr('x1', x(r.date)).attr('x2', x(r.date)).attr('visibility', 'visible');
+        dots.forEach((d, i) => d.attr('cx', x(r.date)).attr('cy', ys[i](r[series[i].k])).attr('visibility', 'visible'));
+        const b = box.getBoundingClientRect();
+        tip.show(e.clientX - b.left, e.clientY - b.top, fecha(r.date) + ' · ' + series.map((s) => `${s.corto || s.nombre}: ${s.fmt(r[s.k])}`).join(' · '));
+      })
+      .on('pointerleave', () => { tip.hide(); guia.attr('visibility', 'hidden'); dots.forEach((d) => d.attr('visibility', 'hidden')); });
+  }
+
+  // Barras de variación diaria (verde entra, rojo sale)
+  function barras(id, rows, k, escala, fmt) {
+    const box = document.getElementById(id);
+    const W = Math.max(260, box.clientWidth || 0), H = 180, m = { t: 8, r: 12, b: 22, l: 56 };
+    const data = rows.map((r, i) => ({ date: r.date, v: i ? (r[k] - rows[i - 1][k]) * escala : 0 })).slice(1);
+    const x = d3.scaleUtc().domain(d3.extent(data, (r) => r.date)).range([m.l, W - m.r]);
+    const ext = d3.extent(data, (r) => r.v);
+    const y = d3.scaleLinear().domain([Math.min(0, ext[0]), Math.max(0, ext[1])]).nice().range([H - m.b, m.t]);
+    const bw = Math.max(1, (W - m.l - m.r) / data.length - 0.5);
+    const svg = d3.create('svg').attr('class', 'lq-svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+    svg.append('g').attr('class', 'lq-axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W < 420 ? 3 : 6).tickSizeOuter(0));
+    svg.append('g').attr('class', 'lq-axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(fmt));
+    svg.append('g').selectAll('rect').data(data).join('rect')
+      .attr('x', (r) => x(r.date) - bw / 2).attr('width', bw)
+      .attr('y', (r) => y(Math.max(0, r.v))).attr('height', (r) => Math.abs(y(r.v) - y(0)))
+      .attr('fill', (r) => r.v >= 0 ? 'var(--color-ok)' : 'var(--color-bad)');
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--cds-chart-axis)');
+    box.replaceChildren(svg.node());
+    const tip = tooltip(box);
+    const bis = d3.bisector((r) => r.date).center;
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', H).attr('fill', 'transparent')
+      .on('pointermove', (e) => {
+        const r = data[bis(data, x.invert(d3.pointer(e)[0]))];
+        const b = box.getBoundingClientRect();
+        tip.show(e.clientX - b.left, e.clientY - b.top, `${fecha(r.date)}: ${r.v > 0 ? '▲ +' : r.v < 0 ? '▼ −' : ''}${fmt(Math.abs(r.v))}`);
+      })
+      .on('pointerleave', () => tip.hide());
+  }
+
+  function tabla(rows) {
+    const cols = [
+      ['date', 'Fecha', (v) => fecha(v)], ['net_liquidity', 'Liquidez neta', f.n0], ['m2', 'M2', f.n0],
+      ['fed_funds', 'Fed Funds', f.n2], ['spy_close', 'SPY', f.n2], ['spy_dollar_volume', 'Vol. SPY (mm $)', (v) => f.n1(v / 1e9)],
+      ['breadth_rsp_spy', 'RSP/SPY', f.n3]
+    ];
+    const t = document.getElementById('lq-tabla');
+    const thead = document.createElement('thead'), tr = document.createElement('tr');
+    cols.forEach(([, n]) => { const th = document.createElement('th'); th.textContent = n; tr.appendChild(th); });
+    thead.appendChild(tr);
+    const tb = document.createElement('tbody');
+    rows.slice(-30).reverse().forEach((r) => {
+      const row = document.createElement('tr');
+      cols.forEach(([k, , fm]) => { const td = document.createElement('td'); td.textContent = fm(r[k]); row.appendChild(td); });
+      tb.appendChild(row);
+    });
+    t.replaceChildren(thead, tb);
+  }
+
+  function render() {
+    const rows = state.rows;
+    if (!rows) return;
+    const last = rows[rows.length - 1], prev = rows[Math.max(0, rows.length - 1 - state.lag)];
+    document.getElementById('lq-fechas').textContent =
+      `Último dato: ${fecha(last.date)} · comparado con: ${fecha(prev.date)}. Fuentes: FRED (Reserva Federal de St. Louis) y Yahoo Finance; se actualiza cada día laborable.`;
+    const kp = document.getElementById('lq-kpis');
+    kp.replaceChildren(...KPIS.map((c) => {
+      const card = document.createElement('div'); card.className = 'lq-card';
+      const n = document.createElement('div'); n.className = 'lq-kname'; n.textContent = c.nombre;
+      const v = document.createElement('div'); v.className = 'lq-kval'; v.textContent = c.fmt(last[c.k] * (c.escala || 1));
+      const d = document.createElement('div'); delta(d, (last[c.k] - prev[c.k]) * (c.escala || 1), c.fmt);
+      card.append(n, v, d);
+      return card;
+    }));
+    const desde = state.rango ? d3.utcYear.offset(last.date, -state.rango) : rows[0].date;
+    const vis = rows.filter((r) => r.date >= desde);
+    lineas('ch-net', vis, [
+      { k: 'net_liquidity', nombre: 'Liquidez neta', corto: 'Liquidez', color: 'var(--color-accent)', fmt: f.n0, axis: d3.format('~s') },
+      { k: 'spy_close', nombre: 'SPY', color: NARANJA, fmt: f.n2, axis: f.n0 }
+    ], { h: 260 });
+    barras('ch-dnet', vis, 'net_liquidity', 1, f.n1);
+    barras('ch-dvol', vis, 'spy_dollar_volume', 1e-9, f.n1);
+    lineas('ch-vol20', vis.map((r) => ({ ...r, v20: r.spy_dollar_vol_20d / 1e9 })), [{ k: 'v20', nombre: 'Media 20d', color: 'var(--color-accent)', fmt: f.n1 }]);
+    lineas('ch-breadth', vis, [{ k: 'breadth_rsp_spy', nombre: 'RSP/SPY', color: 'var(--color-accent)', fmt: f.n3 }]);
+    lineas('ch-m2', vis, [{ k: 'm2', nombre: 'M2', color: 'var(--color-accent)', fmt: f.n0, axis: d3.format('~s') }]);
+    lineas('ch-ff', vis, [{ k: 'fed_funds', nombre: 'Fed Funds', color: 'var(--color-accent)', fmt: f.n2 }]);
+    tabla(rows);
+  }
+
+  let lastW = 0;
+  window.addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 4) { lastW = innerWidth; render(); } });
+
+  d3.csv('../data/liquidez/liquidez_usa.csv?v=' + Date.now(), (r) => {
+    const o = { date: new Date(r.date + 'T00:00:00Z') };
+    for (const k in r) if (k !== 'date') o[k] = +r[k];
+    return o;
+  }).then((rows) => {
+    if (!rows.length) throw new Error('vacío');
+    state.rows = rows; lastW = innerWidth; render();
+  }).catch(() => {
+    document.getElementById('lq-fechas').textContent = '';
+    const p = document.createElement('p');
+    p.className = 'lq-vacio';
+    p.textContent = 'Todavía no hay datos: se generan en la primera ejecución automática (o lanzando a mano el flujo «Tableros · datos diarios» en GitHub Actions).';
+    document.getElementById('metricas').replaceChildren(p);
+  });
+})();
+</script>
+</body>
+</html>

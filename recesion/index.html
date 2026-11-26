@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" data-tablero="recesion" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recesión</title>
+  <link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+  <main class="tb-shell">
+    <div id="dash-root"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script>
+    window.DASH_CONFIG = {
+      fragment: 'contenido.html',
+      datasets: {
+      senales: '../data/recesion/senales.csv',
+      semana: '../data/recesion/semana.csv',
+      defensivos: '../data/recesion/defensivos.csv',
+      episodios: '../data/recesion/episodios.csv'
+      }
+    };
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/dash-shim.js"></script>
+</body>
+</html>

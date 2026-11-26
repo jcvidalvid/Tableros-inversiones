@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es" data-tablero="canarios" data-raiz="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canarios del mercado</title>
+  <link rel="stylesheet" href="../assets/theme.css">
+</head>
+<body>
+  <main class="tb-shell">
+    <div id="dash-root"></div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script>
+    window.DASH_CONFIG = {
+      fragment: 'contenido.html',
+      datasets: {
+      indicadores: '../data/canarios/indicadores.csv',
+      correcciones: '../data/canarios/correcciones.csv',
+      oro_niveles: '../data/canarios/oro_niveles.csv',
+      oro_midterms: '../data/canarios/oro_midterms.csv'
+      }
+    };
+  </script>
+  <script src="../assets/shell.js"></script>
+  <script src="../assets/dash-shim.js"></script>
+</body>
+</html>

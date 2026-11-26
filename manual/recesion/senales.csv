@@ -1,0 +1,7 @@
+id,orden,grupo,senal,umbral,unidad,estado,desde,confirma
+margin_debt,1,Alerta temprana,Apalancamiento de los inversores (margin debt) · variación interanual,45,%,activada,verano 2026,no
+amplitud,2,Signos materiales,Amplitud NYSE · acumulado de nuevos máximos menos nuevos mínimos,50,sesiones,activada,2026-09-13,no
+fallo_maximos,3,Signos materiales,Tecnología e IA · fallo de máximos,,,activada,2026-10-18,no
+xlp_xly_anual,4,Comportamiento interno,Consumo básico / cíclico (XLP:XLY) · variación interanual,16,%,activada,octubre 2026,no
+terremoto,5,Comportamiento interno,«Terremoto» · XLP:XLY variación a 5 semanas,10,%,no activada,,sí
+curva_2s10s,6,Bonos,Diferencial 10 − 2 años EE. UU. · variación en una sesión,10,pb,no activada,,sí

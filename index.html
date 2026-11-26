@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es" data-tablero="" data-raiz="./">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableros de mercado</title>
+  <link rel="stylesheet" href="assets/theme.css">
+  <style>
+    .ix h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 8px; }
+    .ix p { color: var(--color-fg-muted); max-width: 70ch; margin: 0 0 24px; line-height: 1.5; }
+    .ix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .ix-card { display: block; background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 16px; color: inherit; text-decoration: none; min-height: 44px; }
+    .ix-card:hover { border-color: var(--color-fg-muted); }
+    .ix-card b { display: block; font-size: var(--cds-font-size-heading); margin-bottom: 6px; }
+    .ix-card span { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <main class="tb-shell ix">
+    <h1>Tableros de mercado</h1>
+    <p>Los datos se descargan solos cada día laborable al cierre de Wall Street (FRED y Yahoo Finance). Lo que no tiene fuente gratuita se mantiene a mano y aparece marcado como «artículo».</p>
+    <div class="ix-grid">
+      <a class="ix-card" href="recesion/"><b>Recesión</b><span>Seis señales de fin de ciclo, de la alerta temprana a la confirmación: XLP:XLY, curva 2 – 10, defensivos y la semana.</span></a>
+      <a class="ix-card" href="canarios/"><b>Canarios del mercado</b><span>Crédito arriesgado (JNK, BKLN, TLT:JNK), margen hasta cada alerta y niveles del oro.</span></a>
+      <a class="ix-card" href="liquidez/"><b>Liquidez EE. UU.</b><span>Liquidez neta de la Fed, M2, Fed Funds, volumen en dólares del SPY y amplitud RSP/SPY.</span></a>
+    </div>
+  </main>
+  <script src="assets/shell.js"></script>
+</body>
+</html>

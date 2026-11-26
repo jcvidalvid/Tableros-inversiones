@@ -1,0 +1,371 @@
+<meta name="dash-one-writer">
+<style>
+.rc { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.rc h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+.rc h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.rc h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; line-height: 1.35; }
+.rc p { margin: 0; }
+.rc-take { font-size: var(--cds-font-size-heading); line-height: 1.4; max-width: 62ch; }
+.rc-meta, .rc-note, .rc-desde, .rc-group { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.rc-meta { margin-top: var(--cds-gap-sm) !important; }
+.rc-sub { color: var(--color-fg-muted); margin-bottom: var(--cds-gap-md) !important; max-width: 70ch; line-height: 1.45; }
+.rc-num { font-variant-numeric: tabular-nums; }
+.rc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); }
+.rc-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.rc-card.rc-confirma { border-style: dashed; }
+.rc-head { display: flex; justify-content: space-between; align-items: center; gap: var(--cds-gap-sm); }
+.rc-group { letter-spacing: .04em; text-transform: uppercase; }
+.rc-badge { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); white-space: nowrap; min-width: 3em; min-height: 1.2em; }
+.rc-badge.rc-on { color: var(--color-bad); border-color: var(--color-bad); }
+.rc-badge.rc-off { color: var(--color-ok); border-color: var(--color-ok); }
+.rc-rule { line-height: 1.45; }
+.rc-chart { position: relative; width: 100%; }
+.rc-prog { min-height: 64px; }
+.rc-bars { min-height: 110px; }
+.rc-time { min-height: 96px; }
+.rc-svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.rc-svg text.rc-strong { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.rc-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 4px 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; }
+.rc-flow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); }
+.rc-step { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); }
+.rc-arrow { color: var(--color-fg-muted); }
+.rc-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-md); }
+.rc-tablewrap { overflow-x: auto; }
+.rc table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-body); }
+.rc th { text-align: left; font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); }
+.rc td { padding: 8px; border-bottom: 1px solid var(--color-border-line); }
+.rc details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); }
+.rc summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.rc dl { margin: var(--cds-gap-md) 0 0; display: grid; gap: var(--cds-gap-sm); }
+.rc dt { font-weight: var(--cds-font-weight-medium); }
+.rc dd { margin: 0; color: var(--color-fg-muted); line-height: 1.45; }
+[data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="rc">
+  <header id="cabecera">
+    <h1>Recesión</h1>
+    <p class="rc-take" id="veredicto"><b class="rc-num dash-skeleton" data-draw="val" data-source="resumen" data-field="activadas" data-row="0">—</b> de <span class="rc-num" data-draw="val" data-source="resumen" data-field="total" data-row="0">—</span> señales activadas. <span data-veredicto="0">Hay factores de riesgo y primeros signos, pero el comportamiento interno del mercado aún no cotiza recesión: faltan el «terremoto» y la señal de bonos.</span><span data-veredicto="1" hidden>El comportamiento interno ya cotiza menos crecimiento: el mercado bajista se vuelve casi inevitable.</span></p>
+    <p class="rc-meta">Basado en el artículo sobre la implosión de la IA y el fin del ciclo (noviembre de 2026). Se actualizan solas cada día laborable las señales marcadas <span class="tb-src tb-auto">auto</span> (XLP:XLY y curva 2 – 10), la semana y los defensivos; las marcadas <span class="tb-src">artículo</span> no tienen fuente gratuita y se editan a mano en <code>manual/</code>.</p>
+  </header>
+
+  <section id="progreso">
+    <h2>Del riesgo a la confirmación</h2>
+    <p class="rc-sub">Las señales en el orden en que suelen aparecer. Las dos últimas son las que confirmarían que la caída de la tecnología ya está frenando la economía.</p>
+    <div class="rc-chart rc-prog" data-draw="progreso" data-source="senales"></div>
+  </section>
+
+  <section id="senales">
+    <h2>Las seis señales</h2>
+    <div class="rc-grid">
+      <article class="rc-card" id="card-margin-debt">
+        <div class="rc-head"><span class="rc-group">Alerta temprana</span><span class="rc-badge dash-skeleton" data-draw="estado" data-source="senales" data-field="estado" data-where="id=margin_debt"></span></div>
+        <span class="tb-src" data-draw="fuente" data-where="id=margin_debt"></span>
+        <h3>Apalancamiento de los inversores (margin debt)</h3>
+        <p class="rc-rule">Se activa si crece más de un <b class="rc-num" data-draw="val" data-source="senales" data-field="umbral" data-where="id=margin_debt">—</b> % interanual. Históricamente ha precedido grandes retrocesos o laterales en pocos trimestres.</p>
+        <p class="rc-desde">Activada desde: <span data-draw="desde" data-source="senales" data-field="desde" data-where="id=margin_debt">—</span></p>
+      </article>
+
+      <article class="rc-card" id="card-amplitud">
+        <div class="rc-head"><span class="rc-group">Signo material</span><span class="rc-badge dash-skeleton" data-draw="estado" data-source="senales" data-field="estado" data-where="id=amplitud"></span></div>
+        <span class="tb-src" data-draw="fuente" data-where="id=amplitud"></span>
+        <h3>Amplitud de mercado (NYSE)</h3>
+        <p class="rc-rule">Se activa si el acumulado de nuevos máximos menos nuevos mínimos pierde su media de <b class="rc-num" data-draw="val" data-source="senales" data-field="umbral" data-where="id=amplitud">—</b> sesiones.</p>
+        <p class="rc-desde">Activada desde: <span data-draw="desde" data-source="senales" data-field="desde" data-where="id=amplitud">—</span></p>
+      </article>
+
+      <article class="rc-card" id="card-fallo-maximos">
+        <div class="rc-head"><span class="rc-group">Signo material</span><span class="rc-badge dash-skeleton" data-draw="estado" data-source="senales" data-field="estado" data-where="id=fallo_maximos"></span></div>
+        <span class="tb-src" data-draw="fuente" data-where="id=fallo_maximos"></span>
+        <h3>Tecnología e IA: fallo de máximos</h3>
+        <p class="rc-rule">Un mercado en manía que no vuelve a máximos ha implosionado. Los semiconductores han pasado de la fase de fallo de máximos a la de pánico.</p>
+        <p class="rc-desde">Alerta declarada: <span data-draw="desde" data-source="senales" data-field="desde" data-where="id=fallo_maximos">—</span></p>
+      </article>
+
+      <article class="rc-card" id="card-xlp-xly-anual">
+        <div class="rc-head"><span class="rc-group">Comportamiento interno</span><span class="rc-badge dash-skeleton" data-draw="estado" data-source="senales" data-field="estado" data-where="id=xlp_xly_anual"></span></div>
+        <span class="tb-src" data-draw="fuente" data-where="id=xlp_xly_anual"></span>
+        <h3>Consumo básico / cíclico (XLP:XLY), interanual</h3>
+        <p class="rc-rule">Zona de peligro si el ratio sube más de un <b class="rc-num" data-draw="val" data-source="senales" data-field="umbral" data-where="id=xlp_xly_anual">—</b> % interanual: en ciclos anteriores coincidió con mercados bajistas.</p>
+        <p class="rc-desde">Valor actual: <b class="rc-num" data-draw="val" data-source="senales" data-field="valor" data-where="id=xlp_xly_anual" data-fmt="spct">—</b> · Activada desde: <span data-draw="desde" data-source="senales" data-field="desde" data-where="id=xlp_xly_anual">—</span></p>
+      </article>
+
+      <article class="rc-card rc-confirma" id="card-terremoto">
+        <div class="rc-head"><span class="rc-group">Confirmación</span><span class="rc-badge dash-skeleton" data-draw="estado" data-source="senales" data-field="estado" data-where="id=terremoto"></span></div>
+        <span class="tb-src" data-draw="fuente" data-where="id=terremoto"></span>
+        <h3>«Terremoto» en XLP:XLY</h3>
+        <p class="rc-rule">Se activa si el ratio sube más de un <b class="rc-num" data-draw="val" data-source="senales" data-field="umbral" data-where="id=terremoto">—</b> % en 5 semanas: el mercado se da cuenta de golpe de que la economía ha empeorado.</p>
+        <p class="rc-desde">Variación a 5 semanas: <b class="rc-num" data-draw="val" data-source="senales" data-field="valor" data-where="id=terremoto" data-fmt="spct">—</b>. Lo que falta para confirmar recesión.</p>
+      </article>
+
+      <article class="rc-card rc-confirma" id="card-curva">
+        <div class="rc-head"><span class="rc-group">Confirmación · bonos</span><span class="rc-badge dash-skeleton" data-draw="estado" data-source="senales" data-field="estado" data-where="id=curva_2s10s"></span></div>
+        <span class="tb-src" data-draw="fuente" data-where="id=curva_2s10s"></span>
+        <h3>Curva 2 – 10 años de EE. UU.</h3>
+        <p class="rc-rule">Se activa si el diferencial se estrecha <b class="rc-num" data-draw="val" data-source="senales" data-field="umbral" data-where="id=curva_2s10s">—</b> pb o más en una sola sesión: huida a los bonos largos por miedo a menos crecimiento.</p>
+        <p class="rc-desde">Última sesión: <b class="rc-num" data-draw="val" data-source="senales" data-field="valor" data-where="id=curva_2s10s" data-fmt="pb">—</b> (positivo = se estrecha). Cuenta como activada si ocurre en las últimas 5 sesiones.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="secuencia">
+    <h2>Por qué importa el comportamiento interno</h2>
+    <p class="rc-sub">El patrón de las revoluciones tecnológicas: el mercado bajista general llega con la recesión, no con la caída del sector. Los sectores lo anticipan antes que los datos económicos.</p>
+    <div class="rc-flow">
+      <span class="rc-step">Caen las cotizaciones de la tecnología</span><span class="rc-arrow" aria-hidden="true">→</span>
+      <span class="rc-step">Se recorta la inversión</span><span class="rc-arrow" aria-hidden="true">→</span>
+      <span class="rc-step">Recesión</span><span class="rc-arrow" aria-hidden="true">→</span>
+      <span class="rc-step">Mercado bajista general</span>
+    </div>
+  </section>
+
+  <section id="contexto">
+    <h2>La semana y lo que aguanta</h2>
+    <div class="rc-two">
+      <div class="rc-card" id="semana">
+        <h3>Variación de la última semana</h3>
+        <div class="rc-chart rc-bars" data-draw="semana-chart" data-source="semana"></div>
+      </div>
+      <div class="rc-card" id="defensivos">
+        <h3>Defensivos frente a sus máximos</h3>
+        <p class="rc-note">Si la economía sigue creciendo, a salud y consumo básico les afecta poco que la tecnología implosione.</p>
+        <div class="rc-tablewrap">
+          <table data-source="defensivos" data-row-key="ticker">
+            <thead><tr><th data-field="ticker">Fondo</th><th data-field="sector">Sector</th><th data-field="estado">Situación</th><th data-field="fecha">Fecha del máximo</th></tr></thead>
+            <tbody data-draw="defensivos-tabla"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="curva-historia">
+    <h2>Clústeres de estrés en la curva 2 – 10 años</h2>
+    <p class="rc-sub">Periodos con varias sesiones en las que el diferencial se estrechó <span class="rc-num" data-draw="val" data-source="senales" data-field="umbral" data-where="id=curva_2s10s">—</span> pb o más en un día. El círculo de la derecha es hoy.</p>
+    <div class="rc-chart rc-time" data-draw="episodios-chart" data-source="episodios senales"></div>
+  </section>
+
+  <details id="definiciones">
+    <summary>Qué mide cada señal</summary>
+    <dl>
+      <dt>Margin debt</dt>
+      <dd>Deuda que los inversores piden a su bróker para comprar acciones. Un crecimiento muy rápido indica euforia.</dd>
+      <dt>Amplitud</dt>
+      <dd>Cuántos valores acompañan al índice. Si los nuevos mínimos ganan terreno a los nuevos máximos mientras el índice aguanta, la subida se apoya en pocos valores.</dd>
+      <dt>XLP:XLY</dt>
+      <dd>Fondo de consumo básico entre fondo de consumo cíclico del S&amp;P 500. Si sube, el mercado apuesta por menos crecimiento económico.</dd>
+      <dt>Curva 2 – 10 años</dt>
+      <dd>Diferencia de rentabilidad entre el bono de EE. UU. a 10 años y el de 2 años. Un estrechamiento brusco en un día suele indicar estrés y huida al bono largo.</dd>
+    </dl>
+  </details>
+</div>
+
+<script>
+window.rc = (function () {
+  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ' $'] });
+  const fmts = { 'int': L.format(',d'), 'pct': (v) => L.format('+.2f')(v) + ' %', 'spct': (v) => L.format('+.1f')(v) + ' %', 'pb': (v) => L.format('+d')(v) + ' pb' };
+  const fecha = d3.utcFormat('%d/%m/%Y');
+  function fmtDesde(v) {
+    if (v == null || v === '') return '—';
+    const s = String(v);
+    return /^\d{4}-\d{2}-\d{2}$/.test(s) ? fecha(new Date(s + 'T00:00:00Z')) : s;
+  }
+  function find(rows, w) {
+    if (!w || !Array.isArray(rows)) return null;
+    const c = w.split('&').map((p) => { const i = p.indexOf('='); return [decodeURIComponent(p.slice(0, i)), decodeURIComponent(p.slice(i + 1))]; });
+    return rows.find((r) => c.every(([k, v]) => String(r[k]) === v)) || null;
+  }
+  function tip(el) {
+    const t = document.createElement('div');
+    t.className = 'rc-tip';
+    t.hidden = true;
+    el.appendChild(t);
+    el.onpointermove = (e) => {
+      const h = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
+      if (!h) { t.hidden = true; return; }
+      t.textContent = h.getAttribute('data-tip');
+      t.hidden = false;
+      const b = el.getBoundingClientRect();
+      let x = e.clientX - b.left + 12;
+      const tw = t.offsetWidth;
+      if (x + tw > b.width) x = Math.max(0, e.clientX - b.left - tw - 12);
+      t.style.left = x + 'px';
+      t.style.top = (e.clientY - b.top + 14) + 'px';
+    };
+    el.onpointerleave = () => { t.hidden = true; };
+  }
+  function placeholder(el, status) {
+    if (status === 'error') {
+      const p = document.createElement('p');
+      p.className = 'rc-note';
+      p.textContent = 'No se pudo cargar';
+      el.replaceChildren(p);
+    } else el.replaceChildren();
+  }
+  return { fmts, fmtDesde, find, tip, placeholder };
+})();
+</script>
+
+<script>
+dash.calc('resumen', {
+  title: 'Señales activadas',
+  description: 'Cuántas señales están activadas, cuántas hay y cuántas de las de confirmación se han cumplido.',
+  inputs: ['senales'],
+  fn: (senales) => [{
+    activadas: senales.filter((s) => s.estado === 'activada').length,
+    total: senales.length,
+    confirmaciones: senales.filter((s) => s.estado === 'activada' && s.confirma === 'sí').length
+  }]
+});
+</script>
+
+<script>
+dash.onData(() => {
+  const d = dash.data('resumen');
+  const n = d.status === 'ok' && d.data && d.data[0] ? d.data[0].confirmaciones : null;
+  document.querySelectorAll('[data-veredicto]').forEach((e) => {
+    const conf = e.getAttribute('data-veredicto') === '1';
+    e.hidden = n == null ? conf : (n > 0) !== conf;
+  });
+});
+
+dash.draw('val', (el) => {
+  const d = dash.data(el.getAttribute('data-source'));
+  if (d.status !== 'ok') { el.textContent = '—'; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); return; }
+  el.classList.remove('dash-skeleton');
+  const rowAttr = el.getAttribute('data-row');
+  const r = rowAttr != null ? (d.data || [])[+rowAttr] : rc.find(d.data, el.getAttribute('data-where'));
+  const v = r ? r[el.getAttribute('data-field')] : null;
+  if (v == null || v === '') { el.textContent = '—'; return; }
+  const n = +v;
+  const fm = rc.fmts[el.getAttribute('data-fmt')] || rc.fmts.int;
+  el.textContent = isNaN(n) ? String(v) : fm(n);
+});
+
+dash.draw('fuente', (el) => {
+  const d = dash.data('senales');
+  const r = d.status === 'ok' ? rc.find(d.data, el.getAttribute('data-where')) : null;
+  const f = r && r.fuente ? r.fuente : '';
+  el.textContent = f;
+  el.hidden = !f;
+  el.classList.toggle('tb-auto', f === 'auto');
+});
+
+dash.draw('estado', (el) => {
+  const d = dash.data('senales');
+  if (d.status !== 'ok') { el.textContent = ''; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); return; }
+  el.classList.remove('dash-skeleton');
+  const r = rc.find(d.data, el.getAttribute('data-where'));
+  const on = r && r.estado === 'activada';
+  el.textContent = !r ? '—' : on ? 'Activada' : 'Sin señal';
+  el.classList.toggle('rc-on', !!on);
+  el.classList.toggle('rc-off', !!r && !on);
+});
+
+dash.draw('desde', (el) => {
+  const d = dash.data('senales');
+  if (d.status !== 'ok') { el.textContent = '—'; return; }
+  const r = rc.find(d.data, el.getAttribute('data-where'));
+  el.textContent = r ? rc.fmtDesde(r.desde) : '—';
+});
+
+dash.draw('progreso', (el) => {
+  const d = dash.data('senales');
+  if (d.status !== 'ok') { rc.placeholder(el, d.status); return; }
+  const rows = d.data.slice().sort((a, b) => +a.orden - +b.orden);
+  const W = Math.max(260, el.clientWidth || 0), H = 64, gap = 4, n = rows.length;
+  const w = (W - gap * (n - 1)) / n;
+  const etiquetas = { margin_debt: 'Euforia', amplitud: 'Amplitud', fallo_maximos: 'Fallo máx.', xlp_xly_anual: 'XLP:XLY', terremoto: 'Terremoto', curva_2s10s: 'Curva' };
+  const svg = d3.create('svg').attr('class', 'rc-svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Señales en orden: ' + rows.map((r) => `${r.senal}: ${r.estado}`).join('; '));
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r, i) => `translate(${i * (w + gap)},0)`);
+  g.append('rect').attr('width', w).attr('height', 18).attr('y', 6).attr('rx', 4)
+    .style('fill', (r) => r.estado === 'activada' ? 'var(--cds-chart-status-critical)' : 'var(--cds-chart-grid)')
+    .style('stroke', (r) => r.confirma === 'sí' ? 'var(--cds-chart-axis)' : 'none')
+    .style('stroke-dasharray', '4 3')
+    .attr('data-tip', (r) => `${r.senal}: ${r.estado}`);
+  const small = w < 70;
+  g.append('text').attr('x', w / 2).attr('y', 42).attr('text-anchor', 'middle').attr('class', 'rc-strong')
+    .text((r) => small ? r.orden : (etiquetas[r.id] || r.orden));
+  g.append('text').attr('x', w / 2).attr('y', 58).attr('text-anchor', 'middle')
+    .text((r) => small ? '' : (r.estado === 'activada' ? 'activada' : 'pendiente'));
+  el.replaceChildren(svg.node());
+  rc.tip(el);
+});
+
+dash.draw('semana-chart', (el) => {
+  const d = dash.data('semana');
+  if (d.status !== 'ok') { rc.placeholder(el, d.status); return; }
+  const rows = d.data.map((r) => ({ indice: r.indice, v: +r.variacion_pct }));
+  const W = Math.max(240, el.clientWidth || 0), bh = 22, gap = 12, top = 4;
+  const H = top + rows.length * (bh + gap);
+  const svg = d3.create('svg').attr('class', 'rc-svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Variación semanal: ' + rows.map((r) => `${r.indice} ${rc.fmts.pct(r.v)}`).join(', '));
+  const labels = svg.append('g').selectAll('text').data(rows).join('text').text((r) => r.indice);
+  el.replaceChildren(svg.node());
+  let lw = 0;
+  labels.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+  if (!lw) lw = 80;
+  const left = lw + 70, right = 70;
+  const lo = Math.min(0, d3.min(rows, (r) => r.v)), hi = Math.max(0, d3.max(rows, (r) => r.v));
+  const x = d3.scaleLinear().domain([lo, hi === lo ? lo + 1 : hi]).range([left, W - right]);
+  const y = (i) => top + i * (bh + gap);
+  labels.attr('x', 0).attr('y', (r, i) => y(i) + bh / 2).attr('dy', '0.35em');
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => Math.min(x(r.v), x(0))).attr('y', (r, i) => y(i)).attr('height', bh).attr('rx', 3)
+    .attr('width', (r) => Math.max(1, Math.abs(x(0) - x(r.v))))
+    .style('fill', (r) => r.v < 0 ? 'var(--cds-chart-status-critical)' : 'var(--color-ok)')
+    .attr('data-tip', (r) => `${r.indice}: ${rc.fmts.pct(r.v)}`);
+  svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'rc-strong')
+    .attr('x', (r) => r.v < 0 ? x(r.v) - 6 : x(r.v) + 6).attr('text-anchor', (r) => r.v < 0 ? 'end' : 'start')
+    .attr('y', (r, i) => y(i) + bh / 2).attr('dy', '0.35em').text((r) => rc.fmts.pct(r.v));
+  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H).style('stroke', 'var(--cds-chart-axis)');
+  rc.tip(el);
+});
+
+dash.draw('defensivos-tabla', (tb) => {
+  const d = dash.data('defensivos');
+  if (d.status !== 'ok') { tb.replaceChildren(); return; }
+  tb.replaceChildren(...d.data.map((r) => {
+    const tr = document.createElement('tr');
+    [r.ticker, r.sector, r.estado, rc.fmtDesde(r.fecha)].forEach((v) => {
+      const td = document.createElement('td');
+      td.textContent = v == null ? '—' : v;
+      tr.appendChild(td);
+    });
+    return tr;
+  }));
+});
+
+dash.draw('episodios-chart', (el) => {
+  const d = dash.data('episodios');
+  const s = dash.data('senales');
+  if (d.status !== 'ok') { rc.placeholder(el, d.status); return; }
+  const rows = d.data.map((r) => ({ inicio: +r.inicio, fin: +r.fin, episodio: r.episodio }));
+  const hoy = s.status === 'ok' ? rc.find(s.data, 'id=curva_2s10s') : null;
+  const W = Math.max(260, el.clientWidth || 0), H = 96, pad = 14;
+  const ahora = new Date(), hoyX = ahora.getFullYear() + ahora.getMonth() / 12, finX = Math.ceil(hoyX + 0.2);
+  const x = d3.scaleLinear().domain([1996, finX]).range([pad, W - pad]);
+  const svg = d3.create('svg').attr('class', 'rc-svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', 'Clústeres de estrechamientos bruscos de la curva: ' + rows.map((r) => `${r.episodio} ${r.inicio === r.fin ? r.inicio : r.inicio + '–' + r.fin}`).join(', '));
+  svg.append('line').attr('x1', x(1996)).attr('x2', x(finX)).attr('y1', 40).attr('y2', 40).style('stroke', 'var(--cds-chart-axis)');
+  const ticks = x.ticks(W < 420 ? 4 : 7).filter((t) => Number.isInteger(t));
+  svg.append('g').selectAll('text').data(ticks).join('text').attr('x', (t) => x(t)).attr('y', 88).attr('text-anchor', 'middle').text((t) => t);
+  const g = svg.append('g').selectAll('g').data(rows).join('g');
+  g.append('rect').attr('x', (r) => x(r.inicio)).attr('y', 30).attr('height', 20).attr('rx', 3)
+    .attr('width', (r) => Math.max(6, x(r.fin + 1) - x(r.inicio)))
+    .style('fill', 'var(--cds-chart-status-critical)').style('opacity', .8)
+    .attr('data-tip', (r) => `${r.episodio}: ${r.inicio === r.fin ? r.inicio : r.inicio + '–' + r.fin}`);
+  if (W >= 520) {
+    g.append('text').attr('x', (r) => x(r.inicio) + Math.max(6, x(r.fin + 1) - x(r.inicio)) / 2).attr('y', (r, i) => i % 2 ? 68 : 20)
+      .attr('text-anchor', 'middle').text((r) => r.episodio);
+  }
+  const on = hoy && hoy.estado === 'activada';
+  svg.append('circle').attr('cx', x(hoyX)).attr('cy', 40).attr('r', 6)
+    .style('fill', on ? 'var(--cds-chart-status-critical)' : 'var(--color-panel)')
+    .style('stroke', on ? 'var(--cds-chart-status-critical)' : 'var(--color-ok)').style('stroke-width', 2)
+    .attr('data-tip', `Hoy: ${hoy ? hoy.estado : '—'}`);
+  el.replaceChildren(svg.node());
+  rc.tip(el);
+});
+</script>

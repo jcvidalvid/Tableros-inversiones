@@ -1,0 +1,415 @@
+<meta name="dash-one-writer">
+<style>
+.cn { font-family: var(--font-anthropic-sans); color: var(--color-fg); display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.cn h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0 0 var(--cds-gap-sm); }
+.cn h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.cn h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.cn p { margin: 0; }
+.cn-take { font-size: var(--cds-font-size-heading); line-height: 1.4; max-width: 60ch; }
+.cn-meta, .cn-sub, .cn-ref, .cn-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.45; }
+.cn-meta { margin-top: var(--cds-gap-sm) !important; }
+.cn-sub { margin-bottom: var(--cds-gap-md) !important; max-width: 70ch; font-size: var(--cds-font-size-body); }
+.cn-num { font-variant-numeric: tabular-nums; }
+.cn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--cds-gap-md); }
+.cn-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: flex; flex-direction: column; gap: var(--cds-gap-sm); min-width: 0; }
+.cn-head { display: flex; justify-content: space-between; align-items: center; gap: var(--cds-gap-sm); }
+.cn-tick { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .04em; }
+.cn-badge { font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--color-border-line); min-width: 3em; min-height: 1.2em; }
+.cn-badge.cn-ok { color: var(--color-ok); border-color: var(--color-ok); }
+.cn-badge.cn-bad { color: var(--color-bad); border-color: var(--color-bad); }
+.cn-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: 2.1rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cn-cond { font-size: var(--cds-font-size-body); line-height: 1.4; }
+.cn-chart { position: relative; width: 100%; }
+.cn-gauge { min-height: 58px; }
+.cn-bars { min-height: 120px; }
+.cn-line { min-height: 84px; }
+.cn-svg text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-anthropic-sans); }
+.cn-svg text.cn-strong { fill: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+.cn-tip { position: absolute; z-index: 5; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 4px 8px; font-size: var(--cds-font-size-caption); color: var(--color-fg); white-space: nowrap; }
+.cn-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-md); }
+.cn-oro-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--cds-gap-md); }
+.cn details { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-md); font-size: var(--cds-font-size-body); }
+.cn summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.cn dl { margin: var(--cds-gap-md) 0 0; display: grid; gap: var(--cds-gap-sm); }
+.cn dt { font-weight: var(--cds-font-weight-medium); }
+.cn dd { margin: 0; color: var(--color-fg-muted); line-height: 1.45; }
+[data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="cn">
+  <header id="cabecera">
+    <h1>Canarios del mercado</h1>
+    <p class="cn-take" id="veredicto"><b class="cn-num dash-skeleton" data-draw="val" data-source="resumen" data-fmt="int">—</b> de 4 condiciones de salida activadas. <span data-veredicto="0">Los canarios han dejado de cantar, pero ninguno ha muerto: corrección sí, mercado bajista no confirmado.</span><span data-veredicto="1" hidden>Al menos un canario ha caído: se cumple alguna condición para «salir del pozo».</span> El más cerca de saltar es <b data-draw="val" data-source="mas_cerca" data-field="ticker" data-row="0">—</b>, a <b class="cn-num" data-draw="val" data-source="mas_cerca" data-field="margen_pct" data-row="0" data-fmt="pct">—</b> de su nivel de alerta.</p>
+    <p class="cn-meta">Basado en el artículo sobre Bernie, la IA y los canarios del crédito (noviembre de 2026). Cada día laborable se actualizan solos JNK, BKLN, TLT:JNK (con su media de 50 semanas) y la cotización del oro <span class="tb-src tb-auto">auto</span>. Los niveles técnicos y el ratio S&amp;P 500 : bonos siguen siendo los del artículo <span class="tb-src">artículo</span>: se editan a mano en <code>manual/</code>.</p>
+  </header>
+
+  <section id="condiciones">
+    <h2>Las cuatro condiciones de salida</h2>
+    <p class="cn-sub">El crédito arriesgado avisa antes que las bolsas. Si todo aguanta, la caída es para comprar; si estos niveles se rompen, toca salir.</p>
+    <div class="cn-grid">
+      <article class="cn-card" id="card-jnk">
+        <div class="cn-head"><span class="cn-tick">JNK</span><span class="cn-badge dash-skeleton" data-draw="estado" data-source="margenes" data-field="en_alerta" data-where="id=jnk"></span></div>
+        <span class="tb-src" data-draw="fuente" data-source="indicadores" data-where="id=jnk"></span>
+        <h3>Bonos basura</h3>
+        <div class="cn-big dash-skeleton" data-draw="val" data-source="indicadores" data-field="valor" data-where="id=jnk" data-fmt="2">—</div>
+        <p class="cn-cond">Alerta si pierde <b class="cn-num" data-draw="val" data-source="indicadores" data-field="umbral" data-where="id=jnk" data-fmt="2">—</b>. Margen: <b class="cn-num" data-draw="val" data-source="margenes" data-field="margen_pct" data-where="id=jnk" data-fmt="pct">—</b></p>
+        <div class="cn-chart cn-gauge" data-draw="gauge" data-source="indicadores" data-where="id=jnk"></div>
+        <p class="cn-ref">Máximo <span class="cn-num" data-draw="val" data-source="indicadores" data-field="referencia" data-where="id=jnk" data-fmt="2">—</span> (<span class="cn-num" data-draw="val" data-source="margenes" data-field="desde_ref_pct" data-where="id=jnk" data-fmt="spct">—</span> desde ahí). Ha perdido la media de 20 semanas y se apoya en la de 50.</p>
+      </article>
+
+      <article class="cn-card" id="card-tlt-jnk">
+        <div class="cn-head"><span class="cn-tick">TLT : JNK</span><span class="cn-badge dash-skeleton" data-draw="estado" data-source="margenes" data-field="en_alerta" data-where="id=tlt_jnk"></span></div>
+        <span class="tb-src" data-draw="fuente" data-source="indicadores" data-where="id=tlt_jnk"></span>
+        <h3>Tesoro largo / bonos basura</h3>
+        <div class="cn-big dash-skeleton" data-draw="val" data-source="indicadores" data-field="valor" data-where="id=tlt_jnk" data-fmt="3">—</div>
+        <p class="cn-cond">Alerta si cierra una semana por encima de <b class="cn-num" data-draw="val" data-source="indicadores" data-field="umbral" data-where="id=tlt_jnk" data-fmt="2">—</b> (media de 50 semanas). Margen: <b class="cn-num" data-draw="val" data-source="margenes" data-field="margen_pct" data-where="id=tlt_jnk" data-fmt="pct">—</b></p>
+        <div class="cn-chart cn-gauge" data-draw="gauge" data-source="indicadores" data-where="id=tlt_jnk"></div>
+        <p class="cn-ref">Mínimo reciente <span class="cn-num" data-draw="val" data-source="indicadores" data-field="referencia" data-where="id=tlt_jnk" data-fmt="3">—</span> (<span class="cn-num" data-draw="val" data-source="margenes" data-field="desde_ref_pct" data-where="id=tlt_jnk" data-fmt="spct">—</span> desde ahí). RSI rebotando desde sobreventa. Ojo: también sube si el mercado descuenta bajadas de tipos.</p>
+      </article>
+
+      <article class="cn-card" id="card-bkln">
+        <div class="cn-head"><span class="cn-tick">BKLN</span><span class="cn-badge dash-skeleton" data-draw="estado" data-source="margenes" data-field="en_alerta" data-where="id=bkln"></span></div>
+        <span class="tb-src" data-draw="fuente" data-source="indicadores" data-where="id=bkln"></span>
+        <h3>Préstamos apalancados</h3>
+        <div class="cn-big dash-skeleton" data-draw="val" data-source="indicadores" data-field="valor" data-where="id=bkln" data-fmt="2">—</div>
+        <p class="cn-cond">Alerta si pierde <b class="cn-num" data-draw="val" data-source="indicadores" data-field="umbral" data-where="id=bkln" data-fmt="2">—</b> y entra en la nube. Margen: <b class="cn-num" data-draw="val" data-source="margenes" data-field="margen_pct" data-where="id=bkln" data-fmt="pct">—</b></p>
+        <div class="cn-chart cn-gauge" data-draw="gauge" data-source="indicadores" data-where="id=bkln"></div>
+        <p class="cn-ref">Máximo <span class="cn-num" data-draw="val" data-source="indicadores" data-field="referencia" data-where="id=bkln" data-fmt="2">—</span> (<span class="cn-num" data-draw="val" data-source="margenes" data-field="desde_ref_pct" data-where="id=bkln" data-fmt="spct">—</span> desde ahí). Sus dos últimos techos coincidieron con techos del S&amp;P 500.</p>
+      </article>
+
+      <article class="cn-card" id="card-spx-bonos">
+        <div class="cn-head"><span class="cn-tick">S&amp;P 500 : BONOS</span><span class="cn-badge dash-skeleton" data-draw="estado" data-source="margenes" data-field="en_alerta" data-where="id=spx_bonos"></span></div>
+        <span class="tb-src" data-draw="fuente" data-source="indicadores" data-where="id=spx_bonos"></span>
+        <h3>Fondos de acciones / fondos de bonos</h3>
+        <div class="cn-big dash-skeleton" data-draw="val" data-source="indicadores" data-field="valor" data-where="id=spx_bonos" data-fmt="2">—</div>
+        <p class="cn-cond">Alerta si pierde la media de 30 semanas, en <b class="cn-num" data-draw="val" data-source="indicadores" data-field="umbral" data-where="id=spx_bonos" data-fmt="2">—</b>. Margen: <b class="cn-num" data-draw="val" data-source="margenes" data-field="margen_pct" data-where="id=spx_bonos" data-fmt="pct">—</b></p>
+        <div class="cn-chart cn-gauge" data-draw="gauge" data-source="indicadores" data-where="id=spx_bonos"></div>
+        <p class="cn-ref">Máximo <span class="cn-num" data-draw="val" data-source="indicadores" data-field="referencia" data-where="id=spx_bonos" data-fmt="2">—</span> (<span class="cn-num" data-draw="val" data-source="margenes" data-field="desde_ref_pct" data-where="id=spx_bonos" data-fmt="spct">—</span> desde ahí). Sigue por encima de todas las medias largas.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="margen">
+    <h2>¿Cuánto margen queda antes de cada alerta?</h2>
+    <p class="cn-sub">Distancia desde el valor actual hasta el nivel de alerta, en % del valor. Por debajo de cero, la condición se ha cumplido.</p>
+    <div class="cn-chart cn-bars" data-draw="margen-chart" data-source="margenes"></div>
+  </section>
+
+  <section id="correccion">
+    <h2>La corrección actual frente a las anteriores</h2>
+    <p class="cn-sub">Caída del ratio S&amp;P 500 / bonos desde su máximo hasta su mínimo en cada episodio. La tendencia de fondo no se ha roto todavía.</p>
+    <div class="cn-chart cn-bars" data-draw="caidas-chart" data-source="caidas"></div>
+  </section>
+
+  <section id="oro">
+    <h2>Oro</h2>
+    <div class="cn-two">
+      <div class="cn-card" id="oro-niveles">
+        <div class="cn-oro-top">
+          <div class="cn-big dash-skeleton" data-draw="val" data-source="oro_niveles" data-field="valor" data-where="nivel=precio" data-fmt="usd">—</div>
+          <span class="cn-tick">USD por onza</span>
+          <span class="tb-src" data-draw="fuente" data-source="oro_niveles" data-where="nivel=precio"></span>
+        </div>
+        <p class="cn-cond">Ha rebotado y roto una línea bajista, pero aún le queda la otra a <b class="cn-num" data-draw="val" data-source="oro_dist" data-field="distancia_pct" data-where="nivel=resistencia" data-fmt="spct">—</b> y la media larga a <b class="cn-num" data-draw="val" data-source="oro_dist" data-field="distancia_pct" data-where="nivel=media" data-fmt="spct">—</b>.</p>
+        <div class="cn-chart cn-line" data-draw="oro-chart" data-source="oro_niveles"></div>
+        <p class="cn-note">El rebote empezó antes del recuento electoral, así que no es «por Bernie».</p>
+      </div>
+      <div class="cn-card" id="oro-midterms">
+        <h3>Subida del oro en las 8 semanas tras cada midterm</h3>
+        <div class="cn-chart cn-bars" data-draw="midterms-chart" data-source="oro_midterms"></div>
+        <p class="cn-note">Solo cuatro casos: un patrón, no una garantía.</p>
+      </div>
+    </div>
+  </section>
+
+  <details id="definiciones">
+    <summary>Qué mide cada indicador</summary>
+    <dl>
+      <dt>JNK · bonos basura (high yield)</dt>
+      <dd>Fondo de deuda de empresas con peor nota, que pagan más interés por su mayor riesgo de impago. Suele girar antes que la bolsa.</dd>
+      <dt>BKLN · préstamos apalancados</dt>
+      <dd>Fondo de préstamos a tipo variable a empresas ya muy endeudadas. «La nube» es la nube de Ichimoku del gráfico semanal.</dd>
+      <dt>TLT:JNK</dt>
+      <dd>Bonos del Tesoro a largo plazo divididos entre bonos basura. Si sube, el dinero grande prefiere seguridad a rentabilidad. También sube cuando el Tesoro se revaloriza por expectativas de bajadas de tipos, así que no todo es miedo.</dd>
+      <dt>S&amp;P 500 : bonos</dt>
+      <dd>Fondos institucionales del S&amp;P 500 frente a fondos de bonos: mide si la tendencia de fondo hacia la renta variable sigue intacta.</dd>
+      <dt>Margen</dt>
+      <dd>Cuánto tendría que moverse el indicador, en % de su valor actual, para cruzar su nivel de alerta.</dd>
+    </dl>
+  </details>
+</div>
+
+<script>
+window.cn = (function () {
+  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ' $'] });
+  const f2 = L.format(',.2f'), f3 = L.format(',.3f'), fi = L.format(',d'), f0 = L.format(',.0f'), p2 = L.format('.2f'), sp2 = L.format('+.2f'), p1 = L.format('.1f');
+  const fmts = {
+    '2': f2, '3': f3, 'int': fi, 'usd': f0,
+    'pct': (v) => p2(v) + ' %', 'spct': (v) => sp2(v) + ' %', 'pct1': (v) => p1(v) + ' %'
+  };
+  function where(w) {
+    if (!w) return null;
+    return w.split('&').map((p) => { const i = p.indexOf('='); return [decodeURIComponent(p.slice(0, i)), decodeURIComponent(p.slice(i + 1))]; });
+  }
+  function find(rows, w) {
+    const c = where(w);
+    if (!c || !Array.isArray(rows)) return null;
+    return rows.find((r) => c.every(([k, v]) => String(r[k]) === v)) || null;
+  }
+  function tip(el) {
+    const t = document.createElement('div');
+    t.className = 'cn-tip';
+    t.hidden = true;
+    el.appendChild(t);
+    el.onpointermove = (e) => {
+      const h = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
+      if (!h) { t.hidden = true; return; }
+      t.textContent = h.getAttribute('data-tip');
+      t.hidden = false;
+      const b = el.getBoundingClientRect();
+      let x = e.clientX - b.left + 12, y = e.clientY - b.top + 14;
+      const tw = t.offsetWidth;
+      if (x + tw > b.width) x = Math.max(0, e.clientX - b.left - tw - 12);
+      t.style.left = x + 'px';
+      t.style.top = y + 'px';
+    };
+    el.onpointerleave = () => { t.hidden = true; };
+  }
+  function placeholder(el, status) {
+    if (status === 'error') {
+      const p = document.createElement('p');
+      p.className = 'cn-note';
+      p.textContent = 'No se pudo cargar';
+      el.replaceChildren(p);
+    } else {
+      el.replaceChildren();
+    }
+  }
+  function hbar(el, rows, o) {
+    const W = Math.max(260, el.clientWidth || 0), bh = 24, gap = 12, top = 6;
+    const H = top + rows.length * (bh + gap);
+    const svg = d3.create('svg').attr('class', 'cn-svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', o.aria);
+    const labels = svg.append('g').selectAll('text').data(rows).join('text').text((r) => r[o.label]);
+    el.replaceChildren(svg.node());
+    let lw = 0;
+    labels.each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    if (!lw) lw = 80;
+    const left = lw + 12, right = 70;
+    const vals = rows.map((r) => +r[o.value]);
+    const lo = Math.min(0, d3.min(vals)), hi = Math.max(0, d3.max(vals));
+    const x = d3.scaleLinear().domain([lo, hi === lo ? lo + 1 : hi]).range([left, W - right]);
+    const y = (i) => top + i * (bh + gap);
+    labels.attr('x', left - 8).attr('y', (r, i) => y(i) + bh / 2).attr('dy', '0.35em').attr('text-anchor', 'end');
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (r) => Math.min(x(+r[o.value]), x(0)))
+      .attr('y', (r, i) => y(i))
+      .attr('width', (r) => Math.max(1, Math.abs(x(+r[o.value]) - x(0))))
+      .attr('height', bh)
+      .attr('rx', 3)
+      .style('fill', (r) => o.color(r))
+      .attr('data-tip', (r) => `${r[o.label]}: ${o.fmt(+r[o.value])}`);
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H).style('stroke', 'var(--cds-chart-axis)');
+    svg.append('g').selectAll('text').data(rows).join('text')
+      .attr('class', 'cn-strong')
+      .attr('x', (r) => Math.max(x(+r[o.value]), x(0)) + 6)
+      .attr('y', (r, i) => y(i) + bh / 2).attr('dy', '0.35em')
+      .text((r) => o.fmt(+r[o.value]));
+    tip(el);
+  }
+  return { fmts, find, tip, placeholder, hbar };
+})();
+</script>
+
+<script>
+dash.calc('margenes', {
+  title: 'Margen hasta cada alerta',
+  description: 'Distancia de cada indicador a su nivel de alerta, en % de su valor actual (negativo = alerta disparada), y variación desde su referencia.',
+  inputs: ['indicadores'],
+  fn: (indicadores) => indicadores.map((r) => {
+    const valor = +r.valor, umbral = +r.umbral, referencia = +r.referencia;
+    const margen = r.alerta_si === 'por encima' ? (umbral - valor) / valor * 100 : (valor - umbral) / valor * 100;
+    return { id: r.id, ticker: r.ticker, indicador: r.indicador, margen_pct: margen, desde_ref_pct: (valor - referencia) / referencia * 100, en_alerta: margen < 0 ? 'sí' : 'no' };
+  })
+});
+dash.calc('resumen', {
+  title: 'Condiciones de salida activadas',
+  description: 'Cuántos de los cuatro indicadores han cruzado su nivel de alerta.',
+  inputs: ['margenes'],
+  fn: (margenes) => (margenes || []).filter((r) => r.en_alerta === 'sí').length
+});
+dash.calc('mas_cerca', {
+  title: 'Indicador más cerca de su alerta',
+  description: 'El indicador con menos margen hasta su nivel de alerta.',
+  inputs: ['margenes'],
+  fn: (margenes) => {
+    const rows = (margenes || []).slice().sort((a, b) => a.margen_pct - b.margen_pct);
+    return rows.length ? [{ ticker: rows[0].ticker, margen_pct: rows[0].margen_pct }] : [];
+  }
+});
+dash.calc('caidas', {
+  title: 'Caídas del ratio S&P 500 / bonos',
+  description: 'Caída de máximo a mínimo del ratio en cada episodio, en %.',
+  inputs: ['correcciones'],
+  fn: (correcciones) => correcciones.map((r) => ({ episodio: r.episodio, caida_pct: (+r.minimo - +r.maximo) / +r.maximo * 100 }))
+});
+dash.calc('oro_dist', {
+  title: 'Distancia del oro a sus niveles',
+  description: 'Distancia de la cotización del oro a cada nivel técnico, en %.',
+  inputs: ['oro_niveles'],
+  fn: (oro_niveles) => {
+    const p = oro_niveles.find((r) => r.nivel === 'precio');
+    if (!p) return [];
+    const precio = +p.valor;
+    return oro_niveles.filter((r) => r.nivel !== 'precio').map((r) => ({ nivel: r.nivel, descripcion: r.descripcion, distancia_pct: (+r.valor - precio) / precio * 100 }));
+  }
+});
+</script>
+
+<script>
+dash.onData(() => {
+  const d = dash.data('resumen');
+  const n = d.status === 'ok' ? d.data : null;
+  document.querySelectorAll('[data-veredicto]').forEach((e) => {
+    const alerta = e.getAttribute('data-veredicto') === '1';
+    e.hidden = n == null ? alerta : (n > 0) !== alerta;
+  });
+});
+
+dash.draw('val', (el) => {
+  const src = el.getAttribute('data-source'), field = el.getAttribute('data-field');
+  const fm = cn.fmts[el.getAttribute('data-fmt')] || ((v) => String(v));
+  const d = dash.data(src);
+  if (d.status !== 'ok') {
+    el.textContent = '—';
+    if (d.status !== 'loading') el.classList.remove('dash-skeleton');
+    return;
+  }
+  el.classList.remove('dash-skeleton');
+  let v;
+  if (!field) v = d.data;
+  else {
+    const rowAttr = el.getAttribute('data-row');
+    const r = rowAttr != null ? (d.data || [])[+rowAttr] : cn.find(d.data, el.getAttribute('data-where'));
+    v = r ? r[field] : null;
+  }
+  if (v == null || v === '') { el.textContent = '—'; return; }
+  const n = typeof v === 'number' ? v : (/^-?\d+(\.\d+)?$/.test(String(v).trim()) ? +v : NaN);
+  el.textContent = isNaN(n) ? String(v) : fm(n);
+});
+
+dash.draw('fuente', (el) => {
+  const d = dash.data(el.getAttribute('data-source'));
+  const r = d.status === 'ok' ? cn.find(d.data, el.getAttribute('data-where')) : null;
+  const f = r && r.fuente ? r.fuente : '';
+  el.textContent = f;
+  el.hidden = !f;
+  el.classList.toggle('tb-auto', f === 'auto');
+});
+
+dash.draw('estado', (el) => {
+  const d = dash.data('margenes');
+  if (d.status !== 'ok') { el.textContent = ''; if (d.status !== 'loading') el.classList.remove('dash-skeleton'); return; }
+  el.classList.remove('dash-skeleton');
+  const r = cn.find(d.data, el.getAttribute('data-where'));
+  const alerta = r && r.en_alerta === 'sí';
+  el.textContent = !r ? '—' : alerta ? 'En alerta' : 'Aguanta';
+  el.classList.toggle('cn-bad', !!alerta);
+  el.classList.toggle('cn-ok', !!r && !alerta);
+});
+
+dash.draw('gauge', (el) => {
+  const d = dash.data('indicadores');
+  if (d.status !== 'ok') { cn.placeholder(el, d.status); return; }
+  const r = cn.find(d.data, el.getAttribute('data-where'));
+  if (!r) { el.replaceChildren(); return; }
+  const v = +r.valor, ref = +r.referencia, u = +r.umbral;
+  const debajo = r.alerta_si !== 'por encima';
+  const dec = v < 10 ? 3 : 2;
+  const fm = dec === 3 ? cn.fmts['3'] : cn.fmts['2'];
+  const W = Math.max(200, el.clientWidth || 0), H = 58, pad = 6;
+  const ext = d3.extent([v, ref, u]), span = (ext[1] - ext[0]) || 1;
+  const x = d3.scaleLinear().domain([ext[0] - span * .3, ext[1] + span * .3]).range([pad, W - pad]);
+  const clampX = (px) => Math.min(W - 26, Math.max(26, px));
+  const svg = d3.create('svg').attr('class', 'cn-svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', `${r.ticker}: valor ${fm(v)}, alerta ${debajo ? 'por debajo de' : 'por encima de'} ${fm(u)}, ${r.referencia_tipo} ${fm(ref)}`);
+  const [x0, x1] = x.range();
+  svg.append('rect').attr('x', x0).attr('y', 24).attr('width', x1 - x0).attr('height', 6).attr('rx', 3).style('fill', 'var(--cds-chart-grid)');
+  const za = debajo ? [x0, x(u)] : [x(u), x1];
+  svg.append('rect').attr('x', za[0]).attr('y', 24).attr('width', Math.max(0, za[1] - za[0])).attr('height', 6).attr('rx', 3)
+    .style('fill', 'var(--cds-chart-status-critical)').style('opacity', .45)
+    .attr('data-tip', `Zona de alerta: ${debajo ? 'por debajo de' : 'por encima de'} ${fm(u)}`);
+  svg.append('line').attr('x1', x(u)).attr('x2', x(u)).attr('y1', 18).attr('y2', 36).style('stroke', 'var(--cds-chart-status-critical)').style('stroke-width', 2);
+  svg.append('rect').attr('x', x(u) - 6).attr('y', 14).attr('width', 12).attr('height', 26).style('fill', 'transparent').attr('data-tip', `Alerta: ${fm(u)}`);
+  svg.append('text').attr('x', clampX(x(u))).attr('y', 52).attr('text-anchor', 'middle').text(`alerta ${fm(u)}`);
+  svg.append('line').attr('x1', x(ref)).attr('x2', x(ref)).attr('y1', 18).attr('y2', 36).style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 2);
+  svg.append('rect').attr('x', x(ref) - 6).attr('y', 14).attr('width', 12).attr('height', 26).style('fill', 'transparent').attr('data-tip', `${r.referencia_tipo}: ${fm(ref)}`);
+  const refLabel = svg.append('text').attr('x', clampX(x(ref))).attr('y', 52).attr('text-anchor', 'middle').text(fm(ref));
+  if (Math.abs(x(ref) - x(u)) < 70) refLabel.attr('y', 12);
+  const enAlerta = debajo ? v < u : v > u;
+  svg.append('circle').attr('cx', x(v)).attr('cy', 27).attr('r', 7)
+    .style('fill', enAlerta ? 'var(--cds-chart-status-critical)' : dash.colors[0]).style('stroke', 'var(--color-panel)').style('stroke-width', 2)
+    .attr('data-tip', `Actual: ${fm(v)}`);
+  el.replaceChildren(svg.node());
+  cn.tip(el);
+});
+
+dash.draw('margen-chart', (el) => {
+  const d = dash.data('margenes');
+  if (d.status !== 'ok') { cn.placeholder(el, d.status); return; }
+  cn.hbar(el, d.data, {
+    label: 'ticker', value: 'margen_pct', fmt: cn.fmts.pct,
+    color: (r) => r.margen_pct < 0 ? 'var(--cds-chart-status-critical)' : dash.colors[0],
+    aria: 'Margen de cada indicador hasta su nivel de alerta, en porcentaje: ' + d.data.map((r) => `${r.ticker} ${cn.fmts.pct(r.margen_pct)}`).join(', ')
+  });
+});
+
+dash.draw('caidas-chart', (el) => {
+  const d = dash.data('caidas');
+  if (d.status !== 'ok') { cn.placeholder(el, d.status); return; }
+  cn.hbar(el, d.data, {
+    label: 'episodio', value: 'caida_pct', fmt: cn.fmts.pct1,
+    color: (r) => r.episodio === 'Actual' ? dash.colors[0] : 'var(--cds-chart-muted)',
+    aria: 'Caída del ratio S&P 500 / bonos por episodio: ' + d.data.map((r) => `${r.episodio} ${cn.fmts.pct1(r.caida_pct)}`).join(', ')
+  });
+});
+
+dash.draw('midterms-chart', (el) => {
+  const d = dash.data('oro_midterms');
+  if (d.status !== 'ok') { cn.placeholder(el, d.status); return; }
+  cn.hbar(el, d.data, {
+    label: 'anio', value: 'subida_pct', fmt: cn.fmts.pct1,
+    color: () => dash.colors[0],
+    aria: 'Subida del oro en las 8 semanas tras cada midterm: ' + d.data.map((r) => `${r.anio} ${cn.fmts.pct1(+r.subida_pct)}`).join(', ')
+  });
+});
+
+dash.draw('oro-chart', (el) => {
+  const d = dash.data('oro_niveles');
+  if (d.status !== 'ok') { cn.placeholder(el, d.status); return; }
+  const rows = d.data.map((r) => ({ nivel: r.nivel, descripcion: r.descripcion, valor: +r.valor }));
+  const precio = rows.find((r) => r.nivel === 'precio');
+  const otros = rows.filter((r) => r.nivel !== 'precio');
+  if (!precio) { el.replaceChildren(); return; }
+  const fm = cn.fmts.usd;
+  const W = Math.max(220, el.clientWidth || 0), H = 84, pad = 8;
+  const ext = d3.extent(rows, (r) => r.valor), span = (ext[1] - ext[0]) || 1;
+  const x = d3.scaleLinear().domain([ext[0] - span * .12, ext[1] + span * .12]).range([pad, W - pad]);
+  const clampX = (px) => Math.min(W - 34, Math.max(34, px));
+  const svg = d3.create('svg').attr('class', 'cn-svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+    .attr('aria-label', `Oro a ${fm(precio.valor)}; ` + otros.map((r) => `${r.descripcion} ${fm(r.valor)}`).join(', '));
+  const [x0, x1] = x.range();
+  svg.append('rect').attr('x', x0).attr('y', 30).attr('width', x1 - x0).attr('height', 6).attr('rx', 3).style('fill', 'var(--cds-chart-grid)');
+  const g = svg.append('g').selectAll('g').data(otros).join('g');
+  g.append('line').attr('x1', (r) => x(r.valor)).attr('x2', (r) => x(r.valor)).attr('y1', 24).attr('y2', 42)
+    .style('stroke', (r) => r.nivel === 'minimo' ? 'var(--cds-chart-reference)' : 'var(--cds-chart-status-critical)').style('stroke-width', 2);
+  g.append('rect').attr('x', (r) => x(r.valor) - 6).attr('y', 20).attr('width', 12).attr('height', 26).style('fill', 'transparent')
+    .attr('data-tip', (r) => `${r.descripcion}: ${fm(r.valor)}`);
+  g.append('text').attr('x', (r) => clampX(x(r.valor))).attr('y', 58).attr('text-anchor', 'middle').attr('class', 'cn-strong').text((r) => fm(r.valor));
+  g.append('text').attr('x', (r) => clampX(x(r.valor))).attr('y', 74).attr('text-anchor', 'middle').text((r) => r.descripcion);
+  svg.append('circle').attr('cx', x(precio.valor)).attr('cy', 33).attr('r', 7).style('fill', dash.colors[0])
+    .style('stroke', 'var(--color-panel)').style('stroke-width', 2).attr('data-tip', `Cotización: ${fm(precio.valor)}`);
+  svg.append('text').attr('x', clampX(x(precio.valor))).attr('y', 14).attr('text-anchor', 'middle').attr('class', 'cn-strong').text(`hoy ${fm(precio.valor)}`);
+  el.replaceChildren(svg.node());
+  cn.tip(el);
+});
+</script>
