@@ -1,5 +1,5 @@
 id,indicador,ticker,valor,referencia,referencia_tipo,umbral,alerta_si,fuente
-jnk,Bonos basura,JNK,91.90,94.61,máximo,91.17,por debajo,auto
-tlt_jnk,Tesoro largo / bonos basura,TLT:JNK,0.884,0.840,mínimo de octubre,0.885,por encima,auto
-bkln,Préstamos apalancados,BKLN,20.43,20.56,máximo,20.24,por debajo,auto
+jnk,Bonos basura,JNK,91.94,94.61,máximo,91.17,por debajo,auto
+tlt_jnk,Tesoro largo / bonos basura,TLT:JNK,0.887,0.840,mínimo de octubre,0.885,por encima,auto
+bkln,Préstamos apalancados,BKLN,20.42,20.56,máximo,20.24,por debajo,auto
 spx_bonos,S&P 500 / bonos (fondos institucionales),SPX:BONOS,94.92,101.29,máximo,92.83,por debajo,artículo
