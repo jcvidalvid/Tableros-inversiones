@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-30T02:41:17Z",
+  "actualizado": "2026-12-31T02:41:10Z",
   "tableros": {
     "recesion": {
       "ok": false,
@@ -7,7 +7,7 @@
     },
     "canarios": {
       "ok": true,
-      "actualizado": "2026-12-30T02:42:20Z"
+      "actualizado": "2026-12-31T02:42:14Z"
     },
     "liquidez": {
       "ok": false,
